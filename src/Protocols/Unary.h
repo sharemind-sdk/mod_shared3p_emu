@@ -130,8 +130,13 @@ public: /* Methods: */
         if (param.size() != result.size())
             return false;
 
-        for (size_t i = 0u; i < param.size(); ++i)
-            result[i] = param[i];
+       if (is_bool_value_tag<U>::value) {
+           for (size_t i = 0u; i < param.size(); ++i)
+               result[i] = (param[i] != 0);
+       } else {
+           for (size_t i = 0u; i < param.size(); ++i)
+               result[i] = param[i];
+       }
 
         return true;
     }
@@ -159,7 +164,8 @@ public: /* Methods: */
             return false;
 
         for (size_t i = 0u; i < param.size(); ++i)
-            result[i] = sf_float32_to_val<typename ShareVec<U>::value_type>(param[i]).result;
+            result[i] = sf_float32_to_val<typename std::conditional<
+                is_bool_value_tag<U>::value, bool, typename ShareVec<U>::value_type>::type>(param[i]).result;
 
         return true;
     }
@@ -199,7 +205,8 @@ public: /* Methods: */
             return false;
 
         for (size_t i = 0u; i < param.size(); ++i)
-            result[i] = sf_float64_to_val<typename ShareVec<U>::value_type>(param[i]).result;
+            result[i] = sf_float64_to_val<typename std::conditional<
+                is_bool_value_tag<U>::value, bool, typename ShareVec<U>::value_type>::type>(param[i]).result;
 
         return true;
     }
