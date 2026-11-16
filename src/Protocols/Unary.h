@@ -27,6 +27,7 @@
 #include "../Shared3pPDPI.h"
 #include "../Shared3pValueTraits.h"
 #include "../Shared3pVector.h"
+#include "SoftFloatUtility.h"
 
 
 namespace sharemind {
